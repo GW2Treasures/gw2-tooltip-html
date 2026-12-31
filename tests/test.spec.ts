@@ -78,6 +78,7 @@ describe('format', () => {
   it('should handle br tags', () => {
     expect(format('before<br>after')).toEqual('before<br/>after');
     expect(format('before<br/>after')).toEqual('before<br/>after');
+    expect(format('before<br />after')).toEqual('before<br/>after');
   });
 
   it('should handle missing close tags', () => {
@@ -174,6 +175,7 @@ describe('strip', () => {
   it('should handle br tags', () => {
     expect(strip('before<br>after')).toEqual('before\nafter');
     expect(strip('before<br/>after')).toEqual('before\nafter');
+    expect(strip('before<br />after')).toEqual('before\nafter');
   });
 
   it('should handle missing close tags', () => {
